@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFT Group — Target Operating Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#f3f0e8;--paper2:#e9e6dd;--paper3:#dedad0;
+  --ink:#0c0b08;--ink2:#2b2922;--ink3:#79746a;
+  --rule:rgba(12,11,8,.1);--rule2:rgba(12,11,8,.055);
+  --c1:#9e2a12;--c1l:#fbe8e3; /* governance / board */
+  --c2:#1a3f6f;--c2l:#e3ecf7; /* group IT */
+  --c3:#185c4a;--c3l:#ddf0ea; /* security */
+  --c4:#6b3a9a;--c4l:#f0e8fb; /* architecture */
+  --c5:#a06010;--c5l:#fdf1dd; /* opco */
+  --c6:#2e2e2e;--c6l:#ebebeb; /* shared services */
+  --r:4px;--r2:8px;
+}
+html,body{width:100%;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:13px}
+
+/* ── LAYOUT ── */
+.shell{max-width:1300px;margin:0 auto;padding:2.5rem 3rem 4rem;position:relative}
+
+/* ── CORNERS ── */
+.corn{position:absolute;width:18px;height:18px;border-color:var(--ink);border-style:solid;opacity:.2}
+.corn.tl{top:1.2rem;left:1.2rem;border-width:1.5px 0 0 1.5px}
+.corn.tr{top:1.2rem;right:1.2rem;border-width:1.5px 1.5px 0 0}
+.corn.bl{bottom:1.2rem;left:1.2rem;border-width:0 0 1.5px 1.5px}
+.corn.br{bottom:1.2rem;right:1.2rem;border-width:0 1.5px 1.5px 0}
+
+/* ── MASTHEAD ── */
+.mast{
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:end;gap:2rem;
+  padding-bottom:1rem;border-bottom:2.5px solid var(--ink);
+}
+.mast-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--c1);
+  margin-bottom:4px;
+}
+.mast-title{
+  font-family:'Libre Baskerville',serif;font-size:26px;
+  letter-spacing:-.01em;line-height:1;color:var(--ink);
+}
+.mast-title em{font-style:italic;color:var(--ink3)}
+.mast-sub{font-size:11.5px;color:var(--ink3);margin-top:4px}
+.mast-rule{flex:1;height:1px;background:var(--rule);align-self:center;margin-bottom:4px}
+.mast-right{text-align:right;display:flex;flex-direction:column;gap:3px}
+.mast-meta{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.mast-class{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--c1);font-weight:500}
+
+/* ── PURPOSE BAND ── */
+.purpose{
+  background:var(--ink);padding:.9rem 1.75rem;
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:2rem;margin-bottom:0;
+}
+.pur-label{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.38);white-space:nowrap}
+.pur-text{font-family:'Libre Baskerville',serif;font-size:15px;font-style:italic;color:rgba(255,255,255,.88);line-height:1.4}
+.pur-pills{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.pur-pill{border:1px solid rgba(255,255,255,.18);padding:2px 9px;font-size:9px;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap}
+
+/* ── SEC HEADER ── */
+.sh{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;margin-top:1.5rem}
+.sh:first-of-type{margin-top:0}
+.sh-label{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.sh-rule{flex:1;height:1px;background:var(--rule)}
+.sh-n{font-family:'Libre Baskerville',serif;font-size:11px;font-style:italic;color:var(--ink3)}
+
+/* ── LAYER PILL ── */
+.lp{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:2px 9px;border-radius:20px;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.06em;text-transform:uppercase;font-weight:500;
+  white-space:nowrap;
+}
+
+/* ── ORG STRUCTURE SVG SECTION ── */
+.org-wrap{background:#fff;border:1px solid var(--rule);border-radius:var(--r2);padding:1.5rem 1.5rem 1rem;overflow-x:auto}
+
+/* ── GOVERNANCE LAYERS GRID ── */
+.gov-grid{
+  display:grid;
+  grid-template-columns:100px 1fr;
+  gap:0;
+  border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden;
+}
+.gov-layer{
+  display:contents;
+}
+.gov-label{
+  display:flex;align-items:center;justify-content:center;
+  padding:.75rem .5rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule2);
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;
+  color:#fff;font-weight:500;text-align:center;
+}
+.gov-content{
+  padding:.85rem 1rem;border-bottom:1px solid var(--rule2);
+}
+.gov-layer:last-child .gov-label,
+.gov-layer:last-child .gov-content{border-bottom:none}
+
+/* ── FUNCTION CARDS ── */
+.fn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+.fn-card{
+  border:1px solid var(--rule);border-radius:var(--r2);
+  background:#fff;overflow:hidden;
+}
+.fn-head{
+  padding:.65rem .85rem;display:flex;align-items:center;gap:.6rem;
+}
+.fn-head-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.fn-head-title{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+.fn-head-role{font-size:10px;color:var(--ink3);margin-top:1px}
+.fn-body{padding:.65rem .85rem;border-top:1px solid var(--rule2)}
+.fn-list{list-style:none;display:flex;flex-direction:column;gap:3px}
+.fn-list li{font-size:11px;color:var(--ink2);display:flex;align-items:flex-start;gap:5px;line-height:1.35}
+.fn-list li::before{content:'·';color:var(--ink3);flex-shrink:0;margin-top:0}
+.fn-mandate{
+  padding:.5rem .85rem;border-top:1px solid var(--rule2);
+  font-size:10px;color:var(--ink3);font-style:italic;
+  background:var(--paper2);
+}
+
+/* ── OPCO INTERACTION ── */
+.opco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.opco-card{
+  border:1px solid var(--rule);border-radius:var(--r2);
+  background:#fff;overflow:hidden;
+}
+.opco-head{
+  padding:.65rem .85rem;
+  border-bottom:1px solid var(--rule2);
+}
+.opco-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.opco-geo{font-size:10px;color:var(--ink3)}
+.opco-badge{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:600}
+.opco-body{padding:.65rem .85rem}
+.opco-score{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.opco-score-val{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700}
+.opco-score-lbl{font-size:9px;color:var(--ink3);text-align:right;line-height:1.3}
+.opco-bar{height:3px;background:var(--paper3);border-radius:2px;overflow:hidden;margin-bottom:.6rem}
+.opco-fill{height:100%;border-radius:2px}
+.opco-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.opco-list li{font-size:10.5px;color:var(--ink2);display:flex;align-items:flex-start;gap:4px;line-height:1.3}
+.opco-list li::before{content:'→';color:var(--ink3);font-size:9px;flex-shrink:0;margin-top:1px}
+.opco-foot{
+  padding:.5rem .85rem;border-top:1px solid var(--rule2);
+  background:var(--paper2);font-size:10px;color:var(--ink3);
+}
+
+/* ── DECISION AUTHORITY ── */
+.da-table-wrap{background:#fff;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{
+  text-align:left;padding:7px 10px;
+  background:var(--paper2);border-bottom:1px solid var(--rule);
+  font-family:'IBM Plex Mono',monospace;font-size:8.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:400;
+}
+th:first-child{min-width:180px}
+td{padding:7px 10px;border-bottom:1px solid var(--rule2);vertical-align:middle;line-height:1.3}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(12,11,8,.02)}
+.da-auth{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;
+  font-size:10px;font-weight:700;
+}
+.da-r{background:var(--c1l);color:var(--c1)}
+.da-a{background:var(--c2l);color:var(--c2)}
+.da-c{background:var(--c3l);color:var(--c3)}
+.da-i{background:var(--c6l);color:var(--c6)}
+.da-none{color:var(--ink3);font-size:14px}
+
+/* ── SECURITY OWNERSHIP ── */
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.sec-card{
+  border:1px solid var(--rule);border-radius:var(--r2);
+  background:#fff;padding:.85rem;
+}
+.sec-card-hdr{display:flex;align-items:flex-start;gap:.65rem;margin-bottom:.65rem}
+.sec-card-icon{
+  width:34px;height:34px;border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.sec-card-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.sec-card-owner{font-size:10.5px;color:var(--ink3)}
+.sec-card-list{list-style:none;display:flex;flex-direction:column;gap:3px}
+.sec-card-list li{font-size:11px;color:var(--ink2);display:flex;align-items:flex-start;gap:5px;line-height:1.35}
+.sec-card-list li::before{content:'·';color:var(--ink3)}
+.sec-card-foot{
+  margin-top:.6rem;padding:.45rem .6rem;
+  border-radius:var(--r);font-size:10.5px;
+}
+
+/* ── ESCALATION FLOWS ── */
+.esc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem}
+.esc-card{background:#fff;border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden}
+.esc-head{
+  padding:.6rem .85rem;border-bottom:1px solid var(--rule2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.esc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.esc-title{font-size:12px;font-weight:600;color:var(--ink)}
+.esc-body{padding:.65rem .85rem}
+.esc-step{
+  display:flex;gap:.65rem;align-items:flex-start;
+  margin-bottom:.6rem;position:relative;
+}
+.esc-step:last-child{margin-bottom:0}
+.esc-step::before{
+  content:'';position:absolute;
+  left:11px;top:22px;bottom:-10px;
+  width:1px;background:var(--rule);
+}
+.esc-step:last-child::before{display:none}
+.esc-num{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500;
+  flex-shrink:0;z-index:1;
+}
+.esc-step-body h4{font-size:11.5px;font-weight:500;color:var(--ink2);margin-bottom:1px}
+.esc-step-body p{font-size:10.5px;color:var(--ink3);line-height:1.4}
+.esc-sla{
+  margin:.5rem .85rem .65rem;
+  padding:.4rem .6rem;border-radius:var(--r);
+  font-size:10px;font-weight:500;
+  display:flex;align-items:center;gap:.5rem;
+}
+
+/* ── REPORTING LINES ── */
+.rl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.rl-card{
+  background:#fff;border:1px solid var(--rule);border-radius:var(--r2);
+  overflow:hidden;
+}
+.rl-head{
+  padding:.65rem .85rem;border-bottom:1px solid var(--rule2);
+  background:var(--paper2);
+}
+.rl-title{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.rl-cadence{font-size:10px;color:var(--ink3)}
+.rl-body{padding:.65rem .85rem;display:flex;flex-direction:column;gap:.4rem}
+.rl-row{
+  display:grid;grid-template-columns:1fr 80px;
+  gap:.5rem;align-items:center;
+  padding:.35rem .5rem;border-radius:var(--r);border:1px solid var(--rule2);
+}
+.rl-item{font-size:11px;color:var(--ink2)}
+.rl-format{font-size:10px;color:var(--ink3);text-align:right}
+
+/* ── TWO COL ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem}
+
+/* ── BADGE ── */
+.b{display:inline-block;padding:2px 7px;border-radius:20px;font-size:9.5px;font-weight:600}
+
+/* ── SUMMARY STRIP ── */
+.sum-strip{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  border:1px solid var(--rule);border-radius:var(--r2);overflow:hidden;
+  margin-top:0;
+}
+.sum-cell{
+  padding:.75rem 1rem;border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:3px;
+}
+.sum-cell:last-child{border-right:none}
+.sum-label{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.sum-val{font-family:'Libre Baskerville',serif;font-size:17px;font-weight:700;color:var(--ink);line-height:1.1}
+.sum-sub{font-size:10px;color:var(--ink3);line-height:1.35}
+
+/* ── DOC FOOTER ── */
+.doc-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:.75rem;margin-top:1rem;
+  border-top:1px solid var(--rule);
+  font-family:'IBM Plex Mono',monospace;font-size:8.5px;
+  letter-spacing:.06em;color:var(--ink3);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.mast{animation:fi .5s ease both}
+.purpose{animation:fi .5s .05s ease both}
+.org-wrap{animation:fi .5s .1s ease both}
+.gov-grid{animation:fi .5s .12s ease both}
+.fn-grid .fn-card{animation:fi .4s ease both}
+.fn-card:nth-child(1){animation-delay:.13s}.fn-card:nth-child(2){animation-delay:.17s}.fn-card:nth-child(3){animation-delay:.21s}
+.fn-card:nth-child(4){animation-delay:.15s}.fn-card:nth-child(5){animation-delay:.19s}.fn-card:nth-child(6){animation-delay:.23s}
+.opco-card{animation:fi .4s ease both}
+.opco-card:nth-child(1){animation-delay:.14s}.opco-card:nth-child(2){animation-delay:.18s}
+.opco-card:nth-child(3){animation-delay:.22s}.opco-card:nth-child(4){animation-delay:.26s}
+.esc-card{animation:fi .4s ease both}
+.esc-card:nth-child(1){animation-delay:.13s}.esc-card:nth-child(2){animation-delay:.17s}.esc-card:nth-child(3){animation-delay:.21s}
+.sum-strip{animation:fi .4s .25s ease both}
+
+@media print{*{animation:none!important}body{background:#fff}.shell{padding:1.5rem 2rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="corn tl"></div><div class="corn tr"></div>
+<div class="corn bl"></div><div class="corn br"></div>
+
+<!-- ══ MASTHEAD ══ -->
+<div class="mast">
+  <div>
+    <div class="mast-tag">Group IT Risk &amp; Technical Lead · AFT Group Holdings</div>
+    <div class="mast-title">Target <em>Operating Model</em></div>
+    <div class="mast-sub">Group IT structure · Governance · Decision authorities · Security ownership · Escalation · Reporting lines</div>
+  </div>
+  <div class="mast-rule"></div>
+  <div class="mast-right">
+    <div class="mast-meta">FY2025 — Target State</div>
+    <div class="mast-meta">Version 1.0</div>
+    <div class="mast-class">Confidential</div>
+  </div>
+</div>
+
+<!-- ══ PURPOSE BAND ══ -->
+<div class="purpose">
+  <div class="pur-label">TOM Purpose</div>
+  <div class="pur-text">
+    "Define how AFT Group's IT function is structured, governed, and operated — establishing clear accountability, decision rights, and escalation paths across all four operating companies from Board to execution."
+  </div>
+  <div class="pur-pills">
+    <div class="pur-pill">Institutional</div>
+    <div class="pur-pill">Enterprise-grade</div>
+    <div class="pur-pill">Scalable</div>
+    <div class="pur-pill">Accountable</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 1: GROUP IT STRUCTURE (SVG)
+══════════════════════════════════════ -->
+<div class="sh" style="margin-top:1.5rem">
+  <div class="sh-label">01 · Group IT Structure</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">Canonical reporting lines — Board to operational delivery</div>
+</div>
+
+<div class="org-wrap">
+<svg viewBox="0 0 1100 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;font-family:'IBM Plex Sans',sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#79746a"/></marker>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#9e2a12"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a3f6f"/></marker>
+  </defs>
+
+  <!-- Layer backgrounds -->
+  <rect x="18" y="12" width="1064" height="68" rx="5" fill="#0c0b08" opacity=".04"/>
+  <rect x="18" y="90" width="1064" height="58" rx="5" fill="#9e2a12" opacity=".04"/>
+  <rect x="18" y="158" width="1064" height="102" rx="5" fill="#1a3f6f" opacity=".04"/>
+  <rect x="18" y="270" width="1064" height="90" rx="5" fill="#185c4a" opacity=".04"/>
+  <rect x="18" y="370" width="1064" height="80" rx="5" fill="#79746a" opacity=".03"/>
+
+  <!-- Layer labels left -->
+  <text x="28" y="52" font-size="8" fill="#0c0b08" opacity=".28" font-weight="600" letter-spacing="1.4" font-family="'IBM Plex Mono',monospace">BOARD</text>
+  <text x="28" y="126" font-size="8" fill="#9e2a12" opacity=".55" font-weight="600" letter-spacing="1.4" font-family="'IBM Plex Mono',monospace">EXECUTIVE</text>
+  <text x="28" y="207" font-size="8" fill="#1a3f6f" opacity=".55" font-weight="600" letter-spacing="1.4" font-family="'IBM Plex Mono',monospace">GROUP IT</text>
+  <text x="28" y="316" font-size="8" fill="#185c4a" opacity=".55" font-weight="600" letter-spacing="1.4" font-family="'IBM Plex Mono',monospace">SHARED SVC</text>
+  <text x="28" y="412" font-size="8" fill="#79746a" opacity=".55" font-weight="600" letter-spacing="1.4" font-family="'IBM Plex Mono',monospace">OpCo IT</text>
+
+  <!-- ─ BOARD ROW ─ -->
+  <rect x="320" y="20" width="180" height="52" rx="4" fill="#0c0b08"/>
+  <text x="410" y="42" font-size="11" fill="white" text-anchor="middle" font-weight="500">Board Risk Committee</text>
+  <text x="410" y="57" font-size="8.5" fill="rgba(255,255,255,.45)" text-anchor="middle">Quarterly · Risk appetite</text>
+  <rect x="530" y="20" width="155" height="52" rx="4" fill="#0c0b08"/>
+  <text x="607" y="42" font-size="11" fill="white" text-anchor="middle" font-weight="500">Audit Committee</text>
+  <text x="607" y="57" font-size="8.5" fill="rgba(255,255,255,.45)" text-anchor="middle">Quarterly · Assurance</text>
+
+  <!-- ─ EXEC ROW ─ -->
+  <rect x="200" y="98" width="175" height="42" rx="4" fill="#9e2a12" opacity=".13" stroke="#9e2a12" stroke-width="1.5"/>
+  <text x="287" y="116" font-size="10.5" fill="#6a1a08" text-anchor="middle" font-weight="500">Group CEO / EXCO</text>
+  <text x="287" y="131" font-size="8.5" fill="#9e2a12" text-anchor="middle">Monthly · Business direction</text>
+  <rect x="405" y="98" width="210" height="42" rx="4" fill="#9e2a12" opacity=".1" stroke="#9e2a12" stroke-width="1.5"/>
+  <text x="510" y="116" font-size="10.5" fill="#6a1a08" text-anchor="middle" font-weight="500">Exec Technology Steering</text>
+  <text x="510" y="131" font-size="8.5" fill="#9e2a12" text-anchor="middle">Monthly · Portfolio &amp; investment</text>
+
+  <!-- ─ GROUP IT ROW ─ -->
+  <rect x="60" y="166" width="148" height="46" rx="4" fill="#9e2a12"/>
+  <text x="134" y="186" font-size="10.5" fill="white" text-anchor="middle" font-weight="600">Group CIO</text>
+  <text x="134" y="201" font-size="8.5" fill="rgba(255,255,255,.65)" text-anchor="middle">Strategy · Budget · Governance</text>
+
+  <rect x="226" y="166" width="155" height="46" rx="4" fill="#1a3f6f" opacity=".88"/>
+  <text x="303" y="186" font-size="10.5" fill="white" text-anchor="middle" font-weight="600">IT Risk &amp; Tech Lead</text>
+  <text x="303" y="201" font-size="8.5" fill="rgba(255,255,255,.65)" text-anchor="middle">Standards · Risk · ARB Chair</text>
+
+  <rect x="399" y="166" width="140" height="46" rx="4" fill="#185c4a" opacity=".88"/>
+  <text x="469" y="186" font-size="10.5" fill="white" text-anchor="middle" font-weight="600">Head of Security</text>
+  <text x="469" y="201" font-size="8.5" fill="rgba(255,255,255,.65)" text-anchor="middle">SIEM · SOC · Incidents</text>
+
+  <rect x="557" y="166" width="135" height="46" rx="4" fill="#6b3a9a" opacity=".82"/>
+  <text x="624" y="186" font-size="10.5" fill="white" text-anchor="middle" font-weight="600">Cloud Architect</text>
+  <text x="624" y="201" font-size="8.5" fill="rgba(255,255,255,.65)" text-anchor="middle">Azure · ARB · Standards</text>
+
+  <rect x="710" y="166" width="130" height="46" rx="4" fill="#a06010" opacity=".82"/>
+  <text x="775" y="186" font-size="10.5" fill="white" text-anchor="middle" font-weight="600">Finance Interface</text>
+  <text x="775" y="201" font-size="8.5" fill="rgba(255,255,255,.65)" text-anchor="middle">FinOps · Budget · CFO</text>
+
+  <rect x="858" y="166" width="130" height="46" rx="4" fill="#2e5a3a" opacity=".82"/>
+  <text x="923" y="186" font-size="10.5" fill="white" text-anchor="middle" font-weight="600">HR / People Lead</text>
+  <text x="923" y="201" font-size="8.5" fill="rgba(255,255,255,.65)" text-anchor="middle">JML · Org design · Skills</text>
+
+  <!-- ARB dashed -->
+  <rect x="226" y="222" width="330" height="26" rx="3" fill="none" stroke="#9e2a12" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="391" y="239" font-size="9" fill="#9e2a12" text-anchor="middle" font-weight="500" font-family="'IBM Plex Mono',monospace">Architecture Review Board · Bi-weekly · Chair: IT Risk Lead</text>
+
+  <!-- ─ SHARED SERVICES ROW ─ -->
+  <rect x="30" y="278" width="100" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="80" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">Security Ops</text>
+  <text x="80" y="308" font-size="8" fill="#79746a" text-anchor="middle">SIEM · SOC</text>
+
+  <rect x="140" y="278" width="105" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="192" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">Vendor Mgmt</text>
+  <text x="192" y="308" font-size="8" fill="#79746a" text-anchor="middle">Contracts · Score</text>
+
+  <rect x="255" y="278" width="105" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="307" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">Service Mgmt</text>
+  <text x="307" y="308" font-size="8" fill="#79746a" text-anchor="middle">ITSM · Incidents</text>
+
+  <rect x="370" y="278" width="105" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="422" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">Internal Audit</text>
+  <text x="422" y="308" font-size="8" fill="#79746a" text-anchor="middle">Findings · GRC</text>
+
+  <rect x="485" y="278" width="105" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="537" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">HR Interface</text>
+  <text x="537" y="308" font-size="8" fill="#79746a" text-anchor="middle">JML · Policy</text>
+
+  <rect x="600" y="278" width="105" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="652" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">PMO Interface</text>
+  <text x="652" y="308" font-size="8" fill="#79746a" text-anchor="middle">Projects · ARB</text>
+
+  <rect x="715" y="278" width="105" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="767" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">FinOps Unit</text>
+  <text x="767" y="308" font-size="8" fill="#79746a" text-anchor="middle">Cloud · Budget</text>
+
+  <rect x="830" y="278" width="115" height="38" rx="3" fill="white" stroke="#dedad0"/>
+  <text x="887" y="294" font-size="9.5" fill="#185c4a" text-anchor="middle" font-weight="500">Legal / Compliance</text>
+  <text x="887" y="308" font-size="8" fill="#79746a" text-anchor="middle">Regulatory · DPA</text>
+
+  <!-- ─ OpCo ROW ─ -->
+  <rect x="30" y="378" width="155" height="44" rx="3" fill="white" stroke="#dedad0" stroke-width="1.5"/>
+  <text x="107" y="397" font-size="10" fill="#2b2922" text-anchor="middle" font-weight="500">AFT South Africa IT</text>
+  <text x="107" y="412" font-size="8.5" fill="#79746a" text-anchor="middle">Maturity 3.1 · Most mature</text>
+
+  <rect x="200" y="378" width="155" height="44" rx="3" fill="white" stroke="#dedad0" stroke-width="1.5"/>
+  <text x="277" y="397" font-size="10" fill="#2b2922" text-anchor="middle" font-weight="500">AFT West Africa IT</text>
+  <text x="277" y="412" font-size="8.5" fill="#79746a" text-anchor="middle">Maturity 2.2 · NG + GH</text>
+
+  <rect x="370" y="378" width="155" height="44" rx="3" fill="white" stroke="#dedad0" stroke-width="1.5"/>
+  <text x="447" y="397" font-size="10" fill="#2b2922" text-anchor="middle" font-weight="500">AFT East Africa IT</text>
+  <text x="447" y="412" font-size="8.5" fill="#79746a" text-anchor="middle">Maturity 2.0 · Kenya</text>
+
+  <rect x="540" y="378" width="165" height="44" rx="3" fill="white" stroke="#dedad0" stroke-width="1.5"/>
+  <text x="622" y="397" font-size="10" fill="#2b2922" text-anchor="middle" font-weight="500">AFT Southern Africa IT</text>
+  <text x="622" y="412" font-size="8.5" fill="#79746a" text-anchor="middle">Maturity 2.4 · BW + NA</text>
+
+  <!-- Regional Governance Council -->
+  <rect x="30" y="432" width="675" height="18" rx="2" fill="none" stroke="#1a3f6f" stroke-width=".8" stroke-dasharray="4,3"/>
+  <text x="367" y="445" font-size="8.5" fill="#1a3f6f" text-anchor="middle" font-family="'IBM Plex Mono',monospace">Regional IT Governance Councils · Monthly · Chaired by Group IT Risk Lead</text>
+
+  <!-- ─ REPORTING LINES ─ -->
+  <!-- Board → Exec -->
+  <line x1="410" y1="72" x2="340" y2="98" stroke="#79746a" stroke-width="1.3" marker-end="url(#ah)"/>
+  <line x1="550" y1="72" x2="510" y2="98" stroke="#79746a" stroke-width="1.3" marker-end="url(#ah)"/>
+  <!-- Exec → Group IT -->
+  <line x1="287" y1="140" x2="180" y2="166" stroke="#9e2a12" stroke-width="1.3" marker-end="url(#ar)"/>
+  <line x1="510" y1="140" x2="440" y2="166" stroke="#9e2a12" stroke-width="1.3" marker-end="url(#ar)"/>
+  <!-- Group IT → Shared Services -->
+  <line x1="303" y1="212" x2="303" y2="278" stroke="#79746a" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#ah)"/>
+  <!-- Shared Services → OpCo -->
+  <line x1="107" y1="316" x2="107" y2="378" stroke="#79746a" stroke-width="1.1" marker-end="url(#ah)"/>
+  <line x1="277" y1="316" x2="277" y2="378" stroke="#79746a" stroke-width="1.1" marker-end="url(#ah)"/>
+  <line x1="447" y1="316" x2="447" y2="378" stroke="#79746a" stroke-width="1.1" marker-end="url(#ah)"/>
+  <line x1="622" y1="316" x2="622" y2="378" stroke="#79746a" stroke-width="1.1" marker-end="url(#ah)"/>
+
+  <!-- Legend -->
+  <rect x="760" y="375" width="190" height="68" rx="3" fill="white" stroke="#e9e6dd"/>
+  <text x="773" y="392" font-size="8.5" fill="#79746a" font-weight="500" font-family="'IBM Plex Mono',monospace">LEGEND</text>
+  <line x1="773" y1="404" x2="800" y2="404" stroke="#9e2a12" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="806" y="408" font-size="8.5" fill="#2b2922">Accountability / reporting</text>
+  <line x1="773" y1="420" x2="800" y2="420" stroke="#79746a" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#ah)"/>
+  <text x="806" y="424" font-size="8.5" fill="#2b2922">Governance / service flow</text>
+  <rect x="773" y="430" width="18" height="7" rx="2" fill="none" stroke="#9e2a12" stroke-dasharray="3,2"/>
+  <text x="797" y="437" font-size="8.5" fill="#2b2922">Committee / governance body</text>
+</svg>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 2: GOVERNANCE LAYERS
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">02 · Governance Layers</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">Five layers from Board to operational delivery</div>
+</div>
+
+<div class="gov-grid">
+  <div class="gov-layer">
+    <div class="gov-label" style="background:var(--c1)">Board</div>
+    <div class="gov-content">
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <span class="lp" style="background:var(--c1l);color:var(--c1)">Board Risk Committee</span>
+        <span class="lp" style="background:var(--c1l);color:var(--c1)">Audit Committee</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink2);line-height:1.55">
+        Sets risk appetite. Receives quarterly technology risk pack. Approves major investment. Oversees material incidents. Satisfies itself on regulatory compliance posture. Directs management on repeat audit findings.
+      </div>
+    </div>
+  </div>
+  <div class="gov-layer">
+    <div class="gov-label" style="background:var(--c5)">Executive</div>
+    <div class="gov-content">
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <span class="lp" style="background:var(--c5l);color:var(--c5)">Exec Technology Steering</span>
+        <span class="lp" style="background:var(--c5l);color:var(--c5)">Group CIO</span>
+        <span class="lp" style="background:var(--c5l);color:var(--c5)">CFO</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink2);line-height:1.55">
+        Prioritises IT investment portfolio. Approves major projects and vendor contracts above R50K. Receives monthly KPI/KRI dashboard. Resolves escalations from ARB. Approves IT budget and savings plan. Accountable to Board Risk Committee.
+      </div>
+    </div>
+  </div>
+  <div class="gov-layer">
+    <div class="gov-label" style="background:var(--c2)">Group IT</div>
+    <div class="gov-content">
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <span class="lp" style="background:var(--c2l);color:var(--c2)">IT Risk &amp; Tech Lead</span>
+        <span class="lp" style="background:var(--c2l);color:var(--c2)">Architecture Review Board</span>
+        <span class="lp" style="background:var(--c2l);color:var(--c2)">Operational Risk Forum</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink2);line-height:1.55">
+        Sets and enforces technical standards. Owns Group Risk Register. Chairs ARB. Manages Operational Risk Forum monthly. Provides second-line oversight of all OpCo IT activity. Reports to Group CIO and Board through structured cadence.
+      </div>
+    </div>
+  </div>
+  <div class="gov-layer">
+    <div class="gov-label" style="background:var(--c3)">Operational</div>
+    <div class="gov-content">
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <span class="lp" style="background:var(--c3l);color:var(--c3)">Regional IT Governance Councils</span>
+        <span class="lp" style="background:var(--c3l);color:var(--c3)">Vendor Governance Board</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink2);line-height:1.55">
+        OpCo IT Managers implement Group standards locally. Monthly Regional IT Council reviews standards compliance, local risks, and DR progress. Vendor Governance Board reviews Tier 1 scorecards quarterly. First line of control — own the risk.
+      </div>
+    </div>
+  </div>
+  <div class="gov-layer">
+    <div class="gov-label" style="background:var(--c6)">Assurance</div>
+    <div class="gov-content">
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <span class="lp" style="background:var(--c6l);color:var(--c6)">Internal Audit</span>
+        <span class="lp" style="background:var(--c6l);color:var(--c6)">External Auditors</span>
+        <span class="lp" style="background:var(--c6l);color:var(--c6)">Regulators</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink2);line-height:1.55">
+        Third line of assurance — independent of management. Internal Audit reports findings directly to Audit Committee. External Auditors provide annual opinion. Regulatory bodies (POPIA, NDPR, Kenya DPA) exercise independent oversight of data governance compliance.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 3: GROUP IT FUNCTIONS
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">03 · Group IT Function Definitions</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">Mandate, accountability, and key outputs for each Group IT function</div>
+</div>
+
+<div class="fn-grid">
+
+  <div class="fn-card">
+    <div class="fn-head" style="background:var(--c1l)">
+      <div class="fn-head-dot" style="background:var(--c1)"></div>
+      <div>
+        <div class="fn-head-title" style="color:var(--c1)">Group CIO</div>
+        <div class="fn-head-role">Accountability: Board &amp; EXCO · Reports to: CEO</div>
+      </div>
+    </div>
+    <div class="fn-body">
+      <ul class="fn-list">
+        <li>Own the group IT strategy and transformation programme</li>
+        <li>Approve annual IT budget (R14M) and allocation across OpCos</li>
+        <li>Chair Exec Technology Steering Committee</li>
+        <li>Represent IT at Board Risk Committee quarterly</li>
+        <li>Approve Tier 1 vendor contracts and renewals above R500K</li>
+        <li>Accountable for group IT risk posture to Board</li>
+      </ul>
+    </div>
+    <div class="fn-mandate">Mandate: "Unified, secure, cost-effective technology enabling AFT Group's African growth."</div>
+  </div>
+
+  <div class="fn-card">
+    <div class="fn-head" style="background:var(--c2l)">
+      <div class="fn-head-dot" style="background:var(--c2)"></div>
+      <div>
+        <div class="fn-head-title" style="color:var(--c2)">IT Risk &amp; Technical Lead</div>
+        <div class="fn-head-role">Accountability: Group CIO · Reports to: CIO</div>
+      </div>
+    </div>
+    <div class="fn-body">
+      <ul class="fn-list">
+        <li>Own and maintain the Group IT Risk Register</li>
+        <li>Chair Architecture Review Board (bi-weekly)</li>
+        <li>Chair Operational Risk Forum (monthly)</li>
+        <li>Develop and enforce Group Minimum Technical Baseline</li>
+        <li>Produce quarterly Board Technology Risk Pack</li>
+        <li>Oversee DR testing programme across all OpCos</li>
+        <li>Drive cloud cost optimisation and FinOps programme</li>
+        <li>Mentor OpCo IT Managers through Community of Practice</li>
+      </ul>
+    </div>
+    <div class="fn-mandate">Mandate: "Single risk and governance lens across all operating companies."</div>
+  </div>
+
+  <div class="fn-card">
+    <div class="fn-head" style="background:var(--c3l)">
+      <div class="fn-head-dot" style="background:var(--c3)"></div>
+      <div>
+        <div class="fn-head-title" style="color:var(--c3)">Head of Security</div>
+        <div class="fn-head-role">Accountability: Group CIO · Reports to: CIO</div>
+      </div>
+    </div>
+    <div class="fn-body">
+      <ul class="fn-list">
+        <li>Own group information security strategy and policy</li>
+        <li>Manage Microsoft Sentinel SIEM expansion — all OpCos</li>
+        <li>Lead P1/P2 security incident response and declaration</li>
+        <li>Oversee MFA rollout and privileged access management</li>
+        <li>Manage vulnerability programme — 320+ critical unresolved</li>
+        <li>Maintain cyber incident escalation matrix and playbooks</li>
+        <li>Represent security at ARB and Operational Risk Forum</li>
+      </ul>
+    </div>
+    <div class="fn-mandate">Mandate: "Group-wide threat detection, prevention, and rapid response."</div>
+  </div>
+
+  <div class="fn-card">
+    <div class="fn-head" style="background:var(--c4l)">
+      <div class="fn-head-dot" style="background:var(--c4)"></div>
+      <div>
+        <div class="fn-head-title" style="color:var(--c4)">Cloud &amp; Infrastructure Architect</div>
+        <div class="fn-head-role">Accountability: IT Risk Lead · Reports to: IT Risk Lead</div>
+      </div>
+    </div>
+    <div class="fn-body">
+      <ul class="fn-list">
+        <li>Own Azure architecture standards (hub-spoke, tagging, policy)</li>
+        <li>Permanent ARB member — technical review authority</li>
+        <li>Lead NG/KE cloud migration programme (FY2026)</li>
+        <li>Manage Azure cost optimisation — RI and FinOps</li>
+        <li>Maintain approved service catalogue and cloud guardrails</li>
+        <li>Define and enforce backup and DR technical standards</li>
+      </ul>
+    </div>
+    <div class="fn-mandate">Mandate: "Cloud-first, standardised, and cost-governed infrastructure estate."</div>
+  </div>
+
+  <div class="fn-card">
+    <div class="fn-head" style="background:var(--c5l)">
+      <div class="fn-head-dot" style="background:var(--c5)"></div>
+      <div>
+        <div class="fn-head-title" style="color:var(--c5)">OpCo IT Managers (×4)</div>
+        <div class="fn-head-role">Accountability: Group CIO · Reports to: OpCo MD + dotted line CIO</div>
+      </div>
+    </div>
+    <div class="fn-body">
+      <ul class="fn-list">
+        <li>Implement Group Technical Standards locally within OpCo</li>
+        <li>Own local IT risk register and escalate material risks to Group</li>
+        <li>Execute DR tests on schedule — submit results within 5 days</li>
+        <li>Manage JML process for all OpCo users (first line control)</li>
+        <li>Submit ARB requests for all in-scope technology changes</li>
+        <li>Attend monthly Regional IT Governance Council</li>
+        <li>Manage Tier 2 and Tier 3 vendors locally</li>
+      </ul>
+    </div>
+    <div class="fn-mandate">Mandate: "Local execution of group standards — accountable for OpCo IT health."</div>
+  </div>
+
+  <div class="fn-card">
+    <div class="fn-head" style="background:var(--c6l)">
+      <div class="fn-head-dot" style="background:var(--c6)"></div>
+      <div>
+        <div class="fn-head-title" style="color:var(--c6)">Finance &amp; Vendor Interface</div>
+        <div class="fn-head-role">Accountability: CFO / IT Risk Lead · Advisory function</div>
+      </div>
+    </div>
+    <div class="fn-body">
+      <ul class="fn-list">
+        <li>Own IT budget allocation model (run vs change split)</li>
+        <li>Drive showback-to-chargeback migration (FY2025 → FY2026)</li>
+        <li>Manage vendor renewal calendar and contract milestones</li>
+        <li>Produce monthly cloud cost report for CIO and CFO</li>
+        <li>Co-ordinate FinOps review cycle and Azure Advisor actions</li>
+        <li>Support ARB with cost-benefit analysis on new investments</li>
+      </ul>
+    </div>
+    <div class="fn-mandate">Mandate: "IT as a transparent, accountable business cost — not a black box."</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 4: OPCO INTERACTION MODEL
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">04 · OpCo Interaction &amp; Accountability</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">How Group IT engages with each operating company</div>
+</div>
+
+<div class="opco-grid">
+
+  <div class="opco-card">
+    <div class="opco-head">
+      <div class="opco-name">AFT South Africa</div>
+      <div class="opco-geo">🇿🇦 Centurion · HQ · ~750 staff</div>
+      <span class="opco-badge" style="background:var(--c3l);color:var(--c3)">Most Mature</span>
+    </div>
+    <div class="opco-body">
+      <div class="opco-score">
+        <div class="opco-score-val" style="color:var(--c3)">3.1</div>
+        <div class="opco-score-lbl">Maturity<br>score</div>
+      </div>
+      <div class="opco-bar"><div class="opco-fill" style="background:var(--c3);width:62%"></div></div>
+      <ul class="opco-list">
+        <li>Standards certified — Group baseline live</li>
+        <li>DR tested Q1 FY2025 — passed</li>
+        <li>MFA: 85%+ — near target</li>
+        <li>PIM deployed — privileged access controlled</li>
+        <li>Model OpCo for group standardisation</li>
+      </ul>
+    </div>
+    <div class="opco-foot">Group IT engagement: Monthly council · Standards audit Q1 · ARB observer</div>
+  </div>
+
+  <div class="opco-card">
+    <div class="opco-head">
+      <div class="opco-name">AFT West Africa</div>
+      <div class="opco-geo">🇳🇬🇬🇭 Nigeria + Ghana · ~400 staff</div>
+      <span class="opco-badge" style="background:var(--c5l);color:var(--c5)">Maturing</span>
+    </div>
+    <div class="opco-body">
+      <div class="opco-score">
+        <div class="opco-score-val" style="color:var(--c5)">2.2</div>
+        <div class="opco-score-lbl">Maturity<br>score</div>
+      </div>
+      <div class="opco-bar"><div class="opco-fill" style="background:var(--c5);width:44%"></div></div>
+      <ul class="opco-list">
+        <li>No SIEM — critical detection gap</li>
+        <li>DR untested — WA test scheduled Q2</li>
+        <li>MFA rollout in progress — Q2 target</li>
+        <li>Legacy on-prem DC — migration FY2026</li>
+        <li>IAM framework being deployed</li>
+      </ul>
+    </div>
+    <div class="opco-foot">Group IT engagement: Monthly council · Intensive support · DR test Q2</div>
+  </div>
+
+  <div class="opco-card">
+    <div class="opco-head">
+      <div class="opco-name">AFT East Africa</div>
+      <div class="opco-geo">🇰🇪 Kenya · ~300 staff</div>
+      <span class="opco-badge" style="background:var(--c1l);color:var(--c1)">Highest Priority</span>
+    </div>
+    <div class="opco-body">
+      <div class="opco-score">
+        <div class="opco-score-val" style="color:var(--c1)">2.0</div>
+        <div class="opco-score-lbl">Maturity<br>score</div>
+      </div>
+      <div class="opco-bar"><div class="opco-fill" style="background:var(--c1);width:40%"></div></div>
+      <ul class="opco-list">
+        <li>MFA at 34% — lowest in group</li>
+        <li>DR untested 18+ months — at risk</li>
+        <li>Privileged access undocumented</li>
+        <li>Legacy DC — Azure migration planned</li>
+        <li>Vendor contracts not reviewed 3+ years</li>
+      </ul>
+    </div>
+    <div class="opco-foot">Group IT engagement: Weekly check-in · CIO escalation active · Q3 focus</div>
+  </div>
+
+  <div class="opco-card">
+    <div class="opco-head">
+      <div class="opco-name">AFT Southern Africa</div>
+      <div class="opco-geo">🇧🇼🇳🇦 Botswana + Namibia · ~400 staff</div>
+      <span class="opco-badge" style="background:var(--c5l);color:var(--c5)">Developing</span>
+    </div>
+    <div class="opco-body">
+      <div class="opco-score">
+        <div class="opco-score-val" style="color:var(--c5)">2.4</div>
+        <div class="opco-score-lbl">Maturity<br>score</div>
+      </div>
+      <div class="opco-bar"><div class="opco-fill" style="background:var(--c5);width:48%"></div></div>
+      <ul class="opco-list">
+        <li>MFA: 72% — improving trajectory</li>
+        <li>DR test scheduled Q3 FY2025</li>
+        <li>JML process improved — AF-009 closed</li>
+        <li>Standards adoption in progress</li>
+        <li>Mostly Azure — limited legacy exposure</li>
+      </ul>
+    </div>
+    <div class="opco-foot">Group IT engagement: Monthly council · Standards certification Q3</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 5: SECURITY OWNERSHIP
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">05 · Security Ownership &amp; Accountability</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">Who owns what across the security control landscape</div>
+</div>
+
+<div class="sec-grid">
+
+  <div class="sec-card">
+    <div class="sec-card-hdr">
+      <div class="sec-card-icon" style="background:var(--c1l)">🔍</div>
+      <div>
+        <div class="sec-card-title">Threat Detection &amp; SIEM</div>
+        <div class="sec-card-owner">Owner: Head of Security · Supported by: OpCo IT Managers</div>
+      </div>
+    </div>
+    <ul class="sec-card-list">
+      <li>Microsoft Sentinel — currently HQ only; expansion to all OpCos Q3 FY2025</li>
+      <li>Sentinel alerts triaged by on-call analyst within 15 minutes (P1/P2)</li>
+      <li>Weekly log review by OpCo IT Managers (interim until SIEM live)</li>
+      <li>Threat intelligence feeds reviewed monthly by Head of Security</li>
+    </ul>
+    <div class="sec-card-foot" style="background:var(--c1l);color:var(--c1)">⚠ Critical gap: 3 of 4 OpCos have zero real-time detection — R600K SIEM investment pending Board approval</div>
+  </div>
+
+  <div class="sec-card">
+    <div class="sec-card-hdr">
+      <div class="sec-card-icon" style="background:var(--c2l)">🔐</div>
+      <div>
+        <div class="sec-card-title">Identity &amp; Access Management</div>
+        <div class="sec-card-owner">Owner: IT Risk Lead · Executed by: OpCo IT Managers</div>
+      </div>
+    </div>
+    <ul class="sec-card-list">
+      <li>MFA mandate — group-wide by Q2 FY2025 (currently 58%)</li>
+      <li>PIM (Privileged Identity Management) — live in AFT SA, rollout Q2</li>
+      <li>JML process enforced — same-day leaver revocation mandatory</li>
+      <li>Quarterly access certification — all managers, 10-day window</li>
+    </ul>
+    <div class="sec-card-foot" style="background:var(--c2l);color:var(--c2)">IAM framework deployed Q1. Tier 0–3 privileged access model enforced. Break-glass accounts: 2 per OpCo in physical safe.</div>
+  </div>
+
+  <div class="sec-card">
+    <div class="sec-card-hdr">
+      <div class="sec-card-icon" style="background:var(--c3l)">🛡</div>
+      <div>
+        <div class="sec-card-title">Endpoint &amp; Network Security</div>
+        <div class="sec-card-owner">Owner: Head of Security · Operated by: OpCo IT Managers</div>
+      </div>
+    </div>
+    <ul class="sec-card-list">
+      <li>Microsoft Defender suite — group-wide deployment</li>
+      <li>Fortinet FortiGate — approved standard firewall (Cisco migration by FY2026)</li>
+      <li>VPN with MFA required for all remote access — split tunnelling disabled for admins</li>
+      <li>Network segmentation mandated — prod / dev / management VLANs</li>
+    </ul>
+    <div class="sec-card-foot" style="background:var(--c3l);color:var(--c3)">Endpoint protection group-wide. Firewall standardisation underway — 30-day patch SLA for critical CVEs enforced.</div>
+  </div>
+
+  <div class="sec-card">
+    <div class="sec-card-hdr">
+      <div class="sec-card-icon" style="background:var(--c4l)">⚡</div>
+      <div>
+        <div class="sec-card-title">Incident Response</div>
+        <div class="sec-card-owner">Owner: Head of Security · Declared by: IT Risk Lead (P1/P2)</div>
+      </div>
+    </div>
+    <ul class="sec-card-list">
+      <li>P1–P4 severity framework — 15-min response SLA for P1</li>
+      <li>Incident bridge call mandatory for P1/P2 — roles pre-assigned</li>
+      <li>Regulatory notification: 72h for POPIA, NDPR, Kenya DPA</li>
+      <li>Post-incident review within 5 business days — risk register updated</li>
+    </ul>
+    <div class="sec-card-foot" style="background:var(--c4l);color:var(--c4)">No P1 incidents in Q2 FY2025. MTTR improved from 22h (Q1) to 18h. Crisis comms protocol reviewed quarterly.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 6: DECISION AUTHORITIES
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">06 · Decision Authority Matrix</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">RACI — who decides, who owns, who must be consulted or informed</div>
+</div>
+
+<div class="da-table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Decision / Activity</th>
+      <th style="text-align:center">Group CIO</th>
+      <th style="text-align:center">IT Risk Lead</th>
+      <th style="text-align:center">Head Security</th>
+      <th style="text-align:center">Cloud Architect</th>
+      <th style="text-align:center">OpCo IT Mgr</th>
+      <th style="text-align:center">ARB</th>
+      <th style="text-align:center">CFO</th>
+      <th style="text-align:center">Internal Audit</th>
+      <th style="text-align:center">HR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="10" style="background:var(--c1l);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);padding:5px 10px">Security &amp; Identity</td></tr>
+    <tr>
+      <td><strong>Approve group MFA policy</strong></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Declare P1/P2 security incident</strong></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Approve Tier 0/1 privileged access</strong></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Execute JML (Joiner/Mover/Leaver)</strong></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+    </tr>
+    <tr><td colspan="10" style="background:var(--c2l);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c2);padding:5px 10px">Architecture &amp; Standards</td></tr>
+    <tr>
+      <td><strong>Approve new technology platform (ARB)</strong></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Set and enforce technical standards</strong></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Approve cloud architecture changes</strong></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr><td colspan="10" style="background:var(--c3l);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c3);padding:5px 10px">Risk, Resilience &amp; Compliance</td></tr>
+    <tr>
+      <td><strong>Own and update Group Risk Register</strong></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Execute and report DR tests</strong></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Close audit findings</strong></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr><td colspan="10" style="background:var(--c5l);font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c5);padding:5px 10px">Finance &amp; Vendor Governance</td></tr>
+    <tr>
+      <td><strong>Approve IT budget and spend</strong></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>Approve Tier 1 vendor contracts (&gt;R50K)</strong></td>
+      <td style="text-align:center"><div class="da-auth da-a">A</div></td>
+      <td style="text-align:center"><div class="da-auth da-r">R</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><div class="da-auth da-i">I</div></td>
+      <td style="text-align:center"><div class="da-auth da-c">C</div></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+      <td style="text-align:center"><span class="da-none">—</span></td>
+    </tr>
+  </tbody>
+</table>
+<div style="padding:.6rem 1rem;background:var(--paper2);border-top:1px solid var(--rule);display:flex;gap:1.5rem;font-size:10.5px;color:var(--ink3)">
+  <span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--c1l);color:var(--c1);font-size:9px;font-weight:700;margin-right:4px">R</span>Responsible — does the work</span>
+  <span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--c2l);color:var(--c2);font-size:9px;font-weight:700;margin-right:4px">A</span>Accountable — owns the outcome</span>
+  <span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--c3l);color:var(--c3);font-size:9px;font-weight:700;margin-right:4px">C</span>Consulted — must be asked</span>
+  <span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--c6l);color:var(--c6);font-size:9px;font-weight:700;margin-right:4px">I</span>Informed — must be told</span>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 7: ESCALATION PATHS
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">07 · Escalation Paths</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">Defined paths for security incidents, risk events, and architecture decisions</div>
+</div>
+
+<div class="esc-grid">
+
+  <div class="esc-card">
+    <div class="esc-head">
+      <div class="esc-dot" style="background:var(--c1)"></div>
+      <div class="esc-title">Security Incident Escalation</div>
+    </div>
+    <div class="esc-sla" style="background:var(--c1l);color:var(--c1)">
+      <span>⚡</span> P1 response SLA: <strong>15 minutes</strong> · P2: 1 hour · P3: 4 hours · P4: 24 hours
+    </div>
+    <div class="esc-body">
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c1l);color:var(--c1)">1</div>
+        <div class="esc-step-body"><h4>Detection — OpCo IT or SIEM alert</h4><p>Sentinel fires or user reports incident. On-call analyst triages within 15 mins. Severity P1–P4 assigned.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c1l);color:var(--c1)">2</div>
+        <div class="esc-step-body"><h4>Head of Security — declares incident</h4><p>P1/P2: Bridge call opened. Roles assigned: Incident Commander, Technical Lead, Comms Lead.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c1l);color:var(--c1)">3</div>
+        <div class="esc-step-body"><h4>IT Risk Lead — activates</h4><p>Group CIO notified within 1 hour for P1. Legal and CFO notified for confirmed data breach.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c1l);color:var(--c1)">4</div>
+        <div class="esc-step-body"><h4>Group CIO — Board notification</h4><p>Material P1: Board Risk Committee notified within 4 hours. Regulator notified within 72 hours.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c3l);color:var(--c3)">5</div>
+        <div class="esc-step-body"><h4>Post-Incident Review — 5 business days</h4><p>PIR completed. Root cause documented. Risk register updated. Lessons learned submitted to ARB.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="esc-card">
+    <div class="esc-head">
+      <div class="esc-dot" style="background:var(--c5)"></div>
+      <div class="esc-title">Risk &amp; Audit Escalation</div>
+    </div>
+    <div class="esc-sla" style="background:var(--c5l);color:var(--c5)">
+      <span>📋</span> New risk: report within <strong>5 business days</strong> · Critical risk: CIO briefed within 24 hours
+    </div>
+    <div class="esc-body">
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c5l);color:var(--c5)">1</div>
+        <div class="esc-step-body"><h4>OpCo IT Manager — identifies risk</h4><p>New or changed risk logged in local register. IT Risk Lead notified within 5 business days.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c5l);color:var(--c5)">2</div>
+        <div class="esc-step-body"><h4>IT Risk Lead — assesses and scores</h4><p>5×5 likelihood × impact scored. Group Risk Register updated. Severity classified (Critical/High/Med).</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c5l);color:var(--c5)">3</div>
+        <div class="esc-step-body"><h4>Critical risk — Group CIO briefed</h4><p>Within 24 hours of identification. Treatment plan required within 10 business days.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c5l);color:var(--c5)">4</div>
+        <div class="esc-step-body"><h4>Operational Risk Forum — monthly review</h4><p>All risks reviewed. Remediation progress tracked. Emerging risks discussed. Register updated.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c5l);color:var(--c5)">5</div>
+        <div class="esc-step-body"><h4>Board-level — quarterly risk pack</h4><p>Material risks included in Board Risk Committee pack. Audit Committee briefed on repeat findings.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="esc-card">
+    <div class="esc-head">
+      <div class="esc-dot" style="background:var(--c4)"></div>
+      <div class="esc-title">Architecture &amp; ARB Escalation</div>
+    </div>
+    <div class="esc-sla" style="background:var(--c4l);color:var(--c4)">
+      <span>🏛</span> Standard submission: <strong>5 days</strong> before decision needed · Expedited: 24-hour CIO/CTO co-approval
+    </div>
+    <div class="esc-body">
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c4l);color:var(--c4)">1</div>
+        <div class="esc-step-body"><h4>OpCo or project team — submits ARB form</h4><p>Business case, cost estimate, architecture diagram, risk assessment. Minimum 5 days prior.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c4l);color:var(--c4)">2</div>
+        <div class="esc-step-body"><h4>ARB Chair — pre-screens within 2 days</h4><p>Completeness check. Security and infra leads provide written input. Gaps returned to sponsor.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c4l);color:var(--c4)">3</div>
+        <div class="esc-step-body"><h4>ARB meeting — bi-weekly</h4><p>Sponsor presents 15 mins. Board deliberates. Decision: Approve / Approve with conditions / Defer / Reject.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c4l);color:var(--c4)">4</div>
+        <div class="esc-step-body"><h4>Decision letter issued within 2 days</h4><p>Conditions tracked in ARB register. Scope changes &gt;20% require re-review. Logged for CIO report.</p></div>
+      </div>
+      <div class="esc-step">
+        <div class="esc-num" style="background:var(--c3l);color:var(--c3)">5</div>
+        <div class="esc-step-body"><h4>Post-implementation review — 90 days</h4><p>Benefits realised vs projected. Lessons learned submitted. Standards updated if required.</p></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 8: REPORTING LINES
+══════════════════════════════════════ -->
+<div class="sh">
+  <div class="sh-label">08 · Reporting Lines &amp; Governance Cadence</div>
+  <div class="sh-rule"></div>
+  <div class="sh-n">What gets reported, to whom, and how often</div>
+</div>
+
+<div class="rl-grid">
+
+  <div class="rl-card">
+    <div class="rl-head">
+      <div class="rl-title">Board Risk Committee</div>
+      <div class="rl-cadence">Quarterly · March · June · September · December</div>
+    </div>
+    <div class="rl-body">
+      <div class="rl-row"><div class="rl-item">Technology Risk Pack (Top 5 risks, trends, KPIs)</div><div class="rl-format">Written pack</div></div>
+      <div class="rl-row"><div class="rl-item">Overall IT risk rating and appetite breach status</div><div class="rl-format">One-pager</div></div>
+      <div class="rl-row"><div class="rl-item">Major incidents in the quarter (P1/P2)</div><div class="rl-format">Verbal + log</div></div>
+      <div class="rl-row"><div class="rl-item">Strategic investment requests for endorsement</div><div class="rl-format">Proposal</div></div>
+      <div class="rl-row"><div class="rl-item">Regulatory exposure summary (6 jurisdictions)</div><div class="rl-format">Table</div></div>
+    </div>
+  </div>
+
+  <div class="rl-card">
+    <div class="rl-head">
+      <div class="rl-title">Audit Committee</div>
+      <div class="rl-cadence">Quarterly · Aligned to Board Risk Committee</div>
+    </div>
+    <div class="rl-body">
+      <div class="rl-row"><div class="rl-item">Audit findings register — status and owners</div><div class="rl-format">Register</div></div>
+      <div class="rl-row"><div class="rl-item">Repeat finding escalation — root cause</div><div class="rl-format">Written brief</div></div>
+      <div class="rl-row"><div class="rl-item">Control effectiveness assessment</div><div class="rl-format">Scorecard</div></div>
+      <div class="rl-row"><div class="rl-item">Three lines of assurance update</div><div class="rl-format">Narrative</div></div>
+    </div>
+  </div>
+
+  <div class="rl-card">
+    <div class="rl-head">
+      <div class="rl-title">Exec Technology Steering Committee</div>
+      <div class="rl-cadence">Monthly · Group CIO chairs · CEO, CFO, COO attend</div>
+    </div>
+    <div class="rl-body">
+      <div class="rl-row"><div class="rl-item">Group IT KPI/KRI dashboard (12 metrics)</div><div class="rl-format">Dashboard</div></div>
+      <div class="rl-row"><div class="rl-item">Programme status across all 10 initiatives</div><div class="rl-format">RAG status</div></div>
+      <div class="rl-row"><div class="rl-item">Budget variance vs plan (monthly)</div><div class="rl-format">Finance table</div></div>
+      <div class="rl-row"><div class="rl-item">ARB decisions and escalations since last meeting</div><div class="rl-format">Decision log</div></div>
+      <div class="rl-row"><div class="rl-item">Emerging risks requiring exec awareness</div><div class="rl-format">Verbal + table</div></div>
+    </div>
+  </div>
+
+  <div class="rl-card">
+    <div class="rl-head">
+      <div class="rl-title">Group CIO (direct briefing)</div>
+      <div class="rl-cadence">Weekly operational · From: IT Risk Lead</div>
+    </div>
+    <div class="rl-body">
+      <div class="rl-row"><div class="rl-item">Incidents and security events since last week</div><div class="rl-format">Verbal + log</div></div>
+      <div class="rl-row"><div class="rl-item">New risks identified or scores changed</div><div class="rl-format">Risk summary</div></div>
+      <div class="rl-row"><div class="rl-item">ARB submissions received and upcoming decisions</div><div class="rl-format">Pipeline</div></div>
+      <div class="rl-row"><div class="rl-item">Vendor or budget issues requiring CIO attention</div><div class="rl-format">Issues log</div></div>
+      <div class="rl-row"><div class="rl-item">Programme milestones achieved or at risk</div><div class="rl-format">RAG update</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SUMMARY STRIP
+══════════════════════════════════════ -->
+<div style="margin-top:1.5rem">
+<div class="sum-strip">
+  <div class="sum-cell">
+    <div class="sum-label">Governance layers</div>
+    <div class="sum-val">5</div>
+    <div class="sum-sub">Board → Operational → Assurance</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-label">Committees / Forums</div>
+    <div class="sum-val">7</div>
+    <div class="sum-sub">Board to Regional Councils</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-label">Operating Companies</div>
+    <div class="sum-val">4</div>
+    <div class="sum-sub">SA · WA · EA · SA-N</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-label">Group IT functions</div>
+    <div class="sum-val">6</div>
+    <div class="sum-sub">CIO · Risk · Security · Arch · Finance · HR</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-label">Escalation paths</div>
+    <div class="sum-val">3</div>
+    <div class="sum-sub">Security · Risk/Audit · ARB</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-label">RACI decisions</div>
+    <div class="sum-val">13</div>
+    <div class="sum-sub">Across 9 stakeholder roles</div>
+  </div>
+</div>
+</div>
+
+<!-- ── DOC FOOTER ── -->
+<div class="doc-foot">
+  <span>AFT Group Holdings · Target Operating Model v1.0 · FY2025 Target State · Confidential</span>
+  <span>Prepared: Group IT Risk &amp; Technical Lead · Approved: Group CIO</span>
+</div>
+
+</div><!-- /shell -->
+</body>
+</html>
